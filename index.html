@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌶️</text></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Padang Vibes | Street Food Premium meets Gen Z Culture</title>
+    <meta name="description" content="Rendang > Salad Bowl. Padang Vibes menyajikan Nasi Padang premium yang dimasak slow, dinikmati fast. Bikin box kustom lo dengan level pedas tergila!" />
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  </head>
+  <body class="bg-brand-cream text-brand-dark font-sans selection:bg-brand-yellow selection:text-brand-dark antialiased overflow-x-hidden pattern-dots">
+
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-40 bg-brand-cream border-b-4 border-brand-dark py-4 px-4 sm:px-8">
+      <div class="max-w-7xl mx-auto flex items-center justify-between">
+        
+        <!-- Logo -->
+        <a href="#" class="flex items-center space-x-2 group">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full border-2 border-brand-dark bg-[#FCE8E8] text-brand-red text-xl shadow-[2px_2px_0px_0px_rgba(26,18,11,1)] group-hover:scale-110 transition-transform"><i class="fa-solid fa-pepper-hot"></i></span>
+          <span class="font-display font-black text-2xl sm:text-3xl tracking-tight uppercase group-hover:text-brand-red transition-colors duration-150">
+            Padang <span class="text-brand-red">Vibes</span>
+          </span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center space-x-8 font-display font-bold text-lg">
+          <a href="#features" class="hover:text-brand-red transition-colors">Sensasi</a>
+          <a href="#moods-section" class="hover:text-brand-red transition-colors">Rekomendasi Mood</a>
+          <a href="#custom-box-section" class="hover:text-brand-red transition-colors">Custom Box</a>
+          <a href="#combos-section" class="hover:text-brand-red transition-colors">Paket Hemat</a>
+          <a href="#quiz-section" class="hover:text-brand-red transition-colors">Quiz Padang</a>
+          <a href="#culture-section" class="hover:text-brand-red transition-colors">Cerita Budaya</a>
+        </nav>
+
+        <!-- Cart & Action Buttons -->
+        <div class="flex items-center space-x-4">
+          <!-- Cart Toggle Button -->
+          <button id="cart-toggle-btn" class="relative hand-drawn-button bg-brand-yellow px-4 py-2 flex items-center space-x-2 font-display font-extrabold text-sm sm:text-base">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span class="hidden sm:inline">Box Lo</span>
+            <span id="cart-badge-count" class="bg-brand-red text-white text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full border-2 border-brand-dark">0</span>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button id="mobile-menu-btn" class="md:hidden hand-drawn-button bg-white p-2 text-xl" aria-label="Toggle menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Mobile Dropdown Navigation -->
+      <nav id="mobile-menu" class="hidden md:hidden absolute top-[calc(100%+4px)] left-0 w-full bg-brand-cream border-b-4 border-brand-dark p-6 flex flex-col space-y-4 font-display font-bold text-lg text-center shadow-lg">
+        <a href="#features" class="hover:text-brand-red py-2 border-b border-brand-dark/10">Sensasi</a>
+        <a href="#moods-section" class="hover:text-brand-red py-2 border-b border-brand-dark/10">Rekomendasi Mood</a>
+        <a href="#custom-box-section" class="hover:text-brand-red py-2 border-b border-brand-dark/10">Custom Box</a>
+        <a href="#combos-section" class="hover:text-brand-red py-2 border-b border-brand-dark/10">Paket Hemat</a>
+        <a href="#quiz-section" class="hover:text-brand-red py-2 border-b border-brand-dark/10">Quiz Padang</a>
+        <a href="#culture-section" class="hover:text-brand-red py-2">Cerita Budaya</a>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative py-12 md:py-24 px-4 sm:px-8 border-b-4 border-brand-dark bg-brand-yellow/10 overflow-hidden pattern-grid-yellow">
+      
+      <!-- Decorative Floating Spices (Desktop only) -->
+      <span class="absolute hidden lg:flex top-16 left-12 floating-spice select-none w-12 h-12 rounded-full border-2 border-brand-dark bg-[#FCE8E8] items-center justify-center text-brand-red text-xl shadow-[2px_2px_0px_0px_rgba(26,18,11,1)]"><i class="fa-solid fa-pepper-hot leading-none"></i></span>
+      <span class="absolute hidden lg:flex bottom-20 left-20 floating-spice-delay select-none w-12 h-12 rounded-full border-2 border-brand-dark bg-[#E8F2EA] items-center justify-center text-brand-green text-xl shadow-[2px_2px_0px_0px_rgba(26,18,11,1)]"><i class="fa-solid fa-leaf leading-none"></i></span>
+      <span class="absolute hidden lg:flex top-24 right-1/3 floating-spice select-none w-12 h-12 rounded-full border-2 border-brand-dark bg-[#FFF8E6] items-center justify-center text-[#E09D00] text-xl shadow-[2px_2px_0px_0px_rgba(26,18,11,1)]"><i class="fa-solid fa-seedling leading-none"></i></span>
+      <span class="absolute hidden lg:flex bottom-12 right-12 floating-spice-delay select-none w-12 h-12 rounded-full border-2 border-brand-dark bg-[#FAF2EE] items-center justify-center text-brand-brown text-xl shadow-[2px_2px_0px_0px_rgba(26,18,11,1)]"><i class="fa-solid fa-fire text-orange-600 leading-none"></i></span>
+
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Hero Text -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          
+          <div class="inline-block sketch-badge bg-brand-green text-white font-display font-bold text-sm px-4 py-1.5 uppercase tracking-wider transform -rotate-1">
+            <i class="fa-solid fa-fire text-brand-yellow mr-1.5 animate-pulse"></i> Street Food Premium Meets Modern Culture
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl md:text-6xl font-black leading-[1.1] uppercase">
+            Rendang <span class="bg-brand-red text-white px-2 py-0.5 inline-block transform rotate-1 border-4 border-brand-dark shadow-neo"> Lebih Dari </span> Salad Bowl
+          </h1>
+
+          <p class="text-lg sm:text-xl font-medium text-brand-dark/80 max-w-xl mx-auto lg:mx-0">
+            Nasi Padang otentik yang dimasak slow, disajikan fast. Pedasnya berani, aromanya bikin kangen rumah, rasanya bikin lo jatuh cinta lagi.
+          </p>
+
+          <!-- Core Brand Vibe tagline -->
+          <div class="font-handwritten text-2xl text-brand-red font-bold rotate-[-1deg] select-none py-2">
+            "Pedesnya Bikin Hidup Lebih Berasa!"
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#custom-box-section" class="w-full sm:w-auto text-center hand-drawn-button bg-brand-red text-white hover:bg-brand-red/90 text-lg font-display font-black py-4 px-8 tracking-wide flex items-center justify-center gap-2">
+              <span>BIKIN BOX LO SEKARANG!</span> <i class="fa-solid fa-box-open"></i>
+            </a>
+            <a href="#quiz-section" class="w-full sm:w-auto text-center hand-drawn-button bg-white text-brand-dark hover:bg-neutral-100 text-lg font-display font-black py-4 px-8 tracking-wide flex items-center justify-center gap-2">
+              <span>SEBERAPA PADANG LU?</span> <i class="fa-solid fa-crown text-brand-yellow"></i>
+            </a>
+          </div>
+
+          <!-- Quick Stats -->
+          <div class="grid grid-cols-3 gap-4 pt-8 border-t-2 border-brand-dark/10 max-w-md mx-auto lg:mx-0">
+            <div>
+              <div class="font-display font-black text-2xl text-brand-red">8 JAM</div>
+              <div class="text-xs font-semibold text-brand-dark/60 uppercase">Slow-Cook Rendang</div>
+            </div>
+            <div>
+              <div class="font-display font-black text-2xl text-brand-green">100%</div>
+              <div class="text-xs font-semibold text-brand-dark/60 uppercase">Rempah Asli</div>
+            </div>
+            <div>
+              <div class="font-display font-black text-2xl text-brand-yellow">10K+</div>
+              <div class="text-xs font-semibold text-brand-dark/60 uppercase">Gen Z Ketagihan</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Hero Graphic Container -->
+        <div class="lg:col-span-5 flex flex-col items-center justify-center relative">
+          
+          <!-- Steam Simulation -->
+          <div class="absolute top-0 left-1/2 transform -translate-x-1/2 z-10 steam-container">
+            <div class="steam-line"></div>
+            <div class="steam-line"></div>
+            <div class="steam-line"></div>
+          </div>
+
+          <!-- Hero Image Wrapper -->
+          <div class="hand-drawn-card bg-brand-cream relative max-w-sm sm:max-w-md w-full overflow-hidden p-3 glistening-oil shadow-neo-lg border-brand-dark">
+            <img id="hero-food-image" src="src/assets/hero-padang.png" alt="Premium Nasi Padang Wrap" class="w-full h-80 object-cover border-4 border-brand-dark rounded-xl" />
+            <div class="absolute bottom-6 left-6 right-6 bg-white border-2 border-brand-dark p-3 rounded-lg shadow-neo text-center">
+              <span class="font-display font-black text-sm uppercase text-brand-green tracking-wide">🔥 Menu Terfavorit</span>
+              <p class="font-handwritten text-xl font-bold mt-1">"Nasi Padang Lauk Rendang + Telur Kribo"</p>
+            </div>
+          </div>
+
+          <!-- Fun handwritten comment bubble -->
+          <div class="absolute -top-6 -right-2 sm:right-6 bg-brand-yellow border-2 border-brand-dark p-3 rounded-xl shadow-neo font-handwritten text-lg font-bold rotate-6 max-w-[200px] text-center z-20">
+            Porsi bungkus nasinya lebih banyak! 🤫
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Sensory Section (Why it makes you drool) -->
+    <section id="features" class="py-16 md:py-24 px-4 sm:px-8 border-b-4 border-brand-dark bg-white">
+      <div class="max-w-7xl mx-auto space-y-12">
+        
+        <div class="text-center max-w-2xl mx-auto space-y-4">
+          <h2 class="text-3xl sm:text-4xl md:text-5xl uppercase font-black">
+            Sensasi Makanan yang Bikin Lo <span class="text-brand-red">Balik ke Rumah</span>
+          </h2>
+          <p class="text-lg text-brand-dark/70 font-medium">
+            Bukan sekadar kenyang, Nasi Padang itu pengalaman spiritual. Ini yang bikin lidah lo ga bisa bohong.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          
+          <!-- Card 1: Aroma -->
+          <div class="hand-drawn-card p-6 bg-brand-yellow/10 space-y-4">
+            <div class="text-4xl">👃💨</div>
+            <h3 class="text-2xl font-bold uppercase">Aroma Santan & Daun Kunyit</h3>
+            <p class="font-medium text-brand-dark/80">
+              Sesaat setelah bungkus dibuka, aroma semerbak daun kunyit panggang dan bumbu kelapa gongseng langsung nge-hack otak lo buat teriak: <span class="italic font-bold">Makan sekarang!</span>
+            </p>
+          </div>
+
+          <!-- Card 2: Pedas -->
+          <div class="hand-drawn-card p-6 bg-brand-red/10 space-y-4 border-brand-dark">
+            <div class="text-4xl">🌶️🔥</div>
+            <h3 class="text-2xl font-bold uppercase text-brand-red">Pedas Gurih Bikin Hidup</h3>
+            <p class="font-medium text-brand-dark/80">
+              Pedasnya cabai keriting merah ulek kasar berpadu minyak kelapa. Bukan pedas asal-asalan yang merusak rasa, tapi pedas berlapis gulai yang bikin nagih dan mata melek!
+            </p>
+          </div>
+
+          <!-- Card 3: Tekstur -->
+          <div class="hand-drawn-card p-6 bg-brand-green/10 space-y-4">
+            <div class="text-4xl">🥩💥</div>
+            <h3 class="text-2xl font-bold uppercase text-brand-green">Daging Lembut & Kriuk Kribo</h3>
+            <p class="font-medium text-brand-dark/80">
+              Pertemuan legendaris antara Rendang Daging hitam yang seratnya langsung lumer di mulut dengan garingnya kriuk dadar kribo. Kombo tekstur terbaik di muka bumi.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Why Nasi Padang Section (Fun facts) -->
+    <section class="py-16 md:py-24 px-4 sm:px-8 border-b-4 border-brand-dark bg-brand-green/10 pattern-dots">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left: illustration/graphic -->
+        <div class="lg:col-span-5 order-2 lg:order-1 flex justify-center">
+          <div class="hand-drawn-card bg-white p-6 max-w-sm w-full rotate-[-2deg] border-brand-dark shadow-neo-lg">
+            <div class="border-4 border-brand-dark p-4 bg-brand-yellow/10 rounded-xl space-y-4">
+              <span class="font-handwritten text-4xl block text-center font-black">Hukum Fisika RM Padang</span>
+              <div class="h-48 border-2 border-brand-dark rounded-lg flex items-center justify-center bg-white text-7xl relative">
+                🛍️ 
+                <span class="absolute top-2 right-2 text-2xl">⚡</span>
+                <span class="absolute bottom-2 left-2 text-3xl font-display font-black text-brand-red">2X</span>
+              </div>
+              <p class="text-center font-display font-black text-lg uppercase">Porsi Bungkus > Makan Sini</p>
+              <p class="text-center text-xs font-semibold text-brand-dark/70">Didukung oleh penelitian tidak resmi seluruh anak kosan Indonesia.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Text reasons -->
+        <div class="lg:col-span-7 order-1 lg:order-2 space-y-6">
+          <h2 class="text-3xl sm:text-4xl md:text-5xl uppercase font-black leading-tight text-center lg:text-left">
+            Kenapa Lo Harus Makan <br><span class="bg-brand-green text-white px-2 py-0.5 inline-block transform -rotate-1 border-4 border-brand-dark shadow-neo">Nasi Padang Lagi</span> Hari Ini?
+          </h2>
+
+          <div class="space-y-4">
+            
+            <div class="flex items-start space-x-4">
+              <div class="bg-brand-yellow text-brand-dark border-2 border-brand-dark w-8 h-8 rounded-full flex items-center justify-center font-bold font-display shrink-0 mt-1">1</div>
+              <div>
+                <h4 class="text-xl font-bold uppercase">Rendang > Salad Bowl</h4>
+                <p class="text-brand-dark/70 font-medium">Bicara soal cita rasa, rendang punya bumbu rempah aromatik terdalam di dunia yang ga bakal bisa lo dapetin dari sayur dingin yang dikasih dressing asam.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start space-x-4">
+              <div class="bg-brand-red text-white border-2 border-brand-dark w-8 h-8 rounded-full flex items-center justify-center font-bold font-display shrink-0 mt-1">2</div>
+              <div>
+                <h4 class="text-xl font-bold uppercase">Santan is the Real Energy Drink</h4>
+                <p class="text-brand-dark/70 font-medium">Minyak kelapa alami dan kelapa parut sangrai yang dikunyah ngasih energi bertahap yang tahan seharian. Lupakan minuman berenergi buatan pabrik!</p>
+              </div>
+            </div>
+
+            <div class="flex items-start space-x-4">
+              <div class="bg-brand-green text-white border-2 border-brand-dark w-8 h-8 rounded-full flex items-center justify-center font-bold font-display shrink-0 mt-1">3</div>
+              <div>
+                <h4 class="text-xl font-bold uppercase">Uda-Uda Adalah Teman Curhat Terbaik</h4>
+                <p class="text-brand-dark/70 font-medium">Insting ramah uda penjual nasi padang pas denger lo laper gila langsung gercep ngasih nasi ekstra. Dukungan emosional tak terlihat!</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Mood Based Recommendation Section -->
+    <section id="moods-section" class="py-16 md:py-24 px-4 sm:px-8 border-b-4 border-brand-dark bg-white">
+      <div class="max-w-7xl mx-auto space-y-12">
+        
+        <div class="text-center max-w-2xl mx-auto space-y-4">
+          <div class="font-handwritten text-2xl text-brand-green font-bold">Lagi Ga Tahu Mau Makan Apa?</div>
+          <h2 class="text-3xl sm:text-4xl md:text-5xl uppercase font-black">
+            Rekomendasi <span class="text-brand-yellow bg-brand-dark px-2 py-0.5 inline-block transform rotate-1 border-4 border-brand-dark">Berdasarkan Mood</span> Lo
+          </h2>
+          <p class="text-lg text-brand-dark/70 font-medium">
+            Pilih mood lo sekarang, dan biarkan algoritma kearifan lokal kami menentukan nasi bungkus ter-pas buat jiwa lo.
+          </p>
+        </div>
+
+        <!-- Mood Container App Mount -->
+        <div id="mood-app-root" class="max-w-4xl mx-auto">
+          <!-- JS dynamic injection here -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Custom Box Builder Section -->
+    <section id="custom-box-section" class="py-16 md:py-24 px-4 sm:px-8 border-b-4 border-brand-dark bg-brand-yellow/5 pattern-grid-yellow">
+      <div class="max-w-7xl mx-auto space-y-12">
+        
+        <div class="text-center max-w-2xl mx-auto space-y-4">
+          <span class="sketch-badge bg-brand-red text-white font-display font-bold text-xs sm:text-sm px-3 py-1 uppercase tracking-wider">
+            🛠️ Mix & Match Suka-Suka Lo
+          </span>
+          <h2 class="text-3xl sm:text-4xl md:text-5xl uppercase font-black">
+            Bikin Custom <span class="text-brand-red">Nasi Padang Box</span>
+          </h2>
+          <p class="text-lg text-brand-dark/70 font-medium">
+            Pilih nasi, lauk utama, sayur, kuah, dan sambal sesuka lo. Atur level pedas sesuai nyali lo hari ini.
+          </p>
+        </div>
+
+        <!-- Custom Box App Mount -->
+        <div id="custom-box-app-root">
+          <!-- JS dynamic injection here -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Preset Combos Section (Paket Hemat Anak Kos / Kantoran) -->
+    <section id="combos-section" class="py-16 md:py-24 px-4 sm:px-8 border-b-4 border-brand-dark bg-white">
+      <div class="max-w-7xl mx-auto space-y-12">
+        
+        <div class="text-center max-w-2xl mx-auto space-y-4">
+          <h2 class="text-3xl sm:text-4xl md:text-5xl uppercase font-black">
+            Paket <span class="text-brand-green">Hemat & Sultan</span> Presets
+          </h2>
+          <p class="text-lg text-brand-dark/70 font-medium">
+            Mager milih? Tenang, koki kami udah ngeracik kombo legendaris dengan harga miring biar lo tinggal klik & makan.
+          </p>
+        </div>
+
+        <!-- Combos Grid -->
+        <div id="combos-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- JS dynamic injection here -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Quiz Section: "Seberapa Padang Lu?" -->
+    <section id="quiz-section" class="py-16 md:py-24 px-4 sm:px-8 border-b-4 border-brand-dark bg-brand-red/5 pattern-dots">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Text -->
+        <div class="lg:col-span-5 space-y-6 text-center lg:text-left">
+          <div class="inline-block sketch-badge bg-brand-yellow text-brand-dark font-display font-bold text-sm px-4 py-1.5 uppercase transform -rotate-2 border-2 border-brand-dark">
+            🧠 Test Karakter Padang Lo
+          </div>
+          <h2 class="text-3xl sm:text-4xl md:text-5xl uppercase font-black">
+            Quiz: Seberapa <span class="text-brand-red">Padang</span> Lu?
+          </h2>
+          <p class="text-lg text-brand-dark/80 font-medium">
+            Apakah lo cuma Padang KTP yang takut santan, atau Datuk Sejati penyembah kuah banjir melimpah? Uji level kearifan lokal lo lewat kuis kilat 4 pertanyaan berhadiah validasi sosial!
+          </p>
+          <div class="font-handwritten text-2xl text-brand-red font-bold rotate-[-1deg] select-none py-2">
+            "Saran kami: jawab jujur, jangan jaim!"
+          </div>
+        </div>
+
+        <!-- Right Quiz Component Mount -->
+        <div class="lg:col-span-7">
+          <div id="quiz-app-root" class="max-w-xl mx-auto">
+            <!-- JS dynamic injection here -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Padang Culture Section (Made Cool) -->
+    <section id="culture-section" class="py-16 md:py-24 px-4 sm:px-8 border-b-4 border-brand-dark bg-white">
+      <div class="max-w-7xl mx-auto space-y-12">
+        
+        <div class="text-center max-w-2xl mx-auto space-y-4">
+          <h2 class="text-3xl sm:text-4xl md:text-5xl uppercase font-black">
+            Budaya Padang yang <span class="bg-brand-yellow text-brand-dark px-2 py-0.5 inline-block transform rotate-1 border-4 border-brand-dark">Bikin Lo Keren</span>
+          </h2>
+          <p class="text-lg text-brand-dark/70 font-medium">
+            Kenapa kuliner Minang begitu legendaris? Yuk pahami cerita seru di balik piring yang berterbangan dan daun singkong.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          
+          <!-- Card 1 -->
+          <div class="hand-drawn-card p-6 bg-brand-cream border-brand-dark">
+            <div class="text-4xl mb-4">🍽️✈️</div>
+            <h3 class="text-2xl font-bold uppercase mb-2">Piring Terbang (Manatiang)</h3>
+            <p class="font-medium text-brand-dark/80 text-sm">
+              Seni membawa piring bertumpuk-tumpuk hingga 10-15 piring di satu lengan. Bukan sulap bukan sihir, tapi skill motorik tingkat tinggi yang dilatih bertahun-tahun di rumah makan padang otentik.
+            </p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="hand-drawn-card p-6 bg-brand-cream border-brand-dark">
+            <div class="text-4xl mb-4">🌋🥥</div>
+            <h3 class="text-2xl font-bold uppercase mb-2">Keajaiban Slow-Cooking</h3>
+            <p class="font-medium text-brand-dark/80 text-sm">
+              Rendang dimasak berjam-jam menggunakan kelapa gongseng sangrai dan puluhan rempah rahasia. Proses karamelisasi santan kelapa inilah yang membuat rendang awet berhari-hari tanpa pengawet buatan!
+            </p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="hand-drawn-card p-6 bg-brand-cream border-brand-dark">
+            <div class="text-4xl mb-4">🤝📦</div>
+            <h3 class="text-2xl font-bold uppercase mb-2">Filosofi Porsi Bungkus</h3>
+            <p class="font-medium text-brand-dark/80 text-sm">
+              Kenapa beli dibungkus nasinya lebih banyak? Konon, sejak zaman kolonial, nasi padang dibungkus dibeli oleh pekerja kasar kelas bawah. Pemilik RM Padang sengaja memberi nasi ekstra agar pembeli kenyang bekerja. Solidaritas sosial sejati!
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Gen Z Relatable Testimonials -->
+    <section class="py-16 md:py-24 px-4 sm:px-8 border-b-4 border-brand-dark bg-brand-yellow/10 pattern-grid-yellow">
+      <div class="max-w-7xl mx-auto space-y-12">
+        
+        <div class="text-center max-w-2xl mx-auto space-y-4">
+          <h2 class="text-3xl sm:text-4xl md:text-5xl uppercase font-black">
+            Apa Kata <span class="text-brand-red">Para Pemuja Santan</span>?
+          </h2>
+          <p class="text-lg text-brand-dark/70 font-medium">
+            Bukan review bintang 5 formal di Google Maps. Ini curhat jujur dari anak muda penikmat setia Padang Vibes.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          <!-- Testimonial 1 -->
+          <div class="hand-drawn-card p-6 bg-white border-brand-dark">
+            <div class="flex items-center space-x-3 mb-4">
+              <div class="w-10 h-10 rounded-full bg-brand-red flex items-center justify-center font-bold text-white border-2 border-brand-dark">A</div>
+              <div>
+                <h4 class="font-bold font-display text-sm">@anak_kos_skripsi</h4>
+                <p class="text-xs text-brand-dark/50">Di-retweet oleh 1.2K orang</p>
+              </div>
+            </div>
+            <p class="font-handwritten text-lg font-bold text-brand-dark/95">
+              "Karet dua di Padang Vibes beneran valid! Gue dapet rendangnya gede banget, sambelnya banjir kuah. Hidup gue yang pait langsung berasa gurih lagi abis makan ini pas kelar revisian."
+            </p>
+          </div>
+
+          <!-- Testimonial 2 -->
+          <div class="hand-drawn-card p-6 bg-white border-brand-dark">
+            <div class="flex items-center space-x-3 mb-4">
+              <div class="w-10 h-10 rounded-full bg-brand-green flex items-center justify-center font-bold text-white border-2 border-brand-dark">F</div>
+              <div>
+                <h4 class="font-bold font-display text-sm">@fani_scbd_girl</h4>
+                <p class="text-xs text-brand-dark/50">15 minutes ago</p>
+              </div>
+            </div>
+            <p class="font-handwritten text-lg font-bold text-brand-dark/95">
+              "Sorry banget nih buat kafe salad deket kantor, hari ini gue selingkuh sama Paket Custom Box Padang Vibes level 4 pedes rawit ijo. Kulit dadar kribonya tuh krispi banget ampun dehh 😭❤️"
+            </p>
+          </div>
+
+          <!-- Testimonial 3 -->
+          <div class="hand-drawn-card p-6 bg-white border-brand-dark">
+            <div class="flex items-center space-x-3 mb-4">
+              <div class="w-10 h-10 rounded-full bg-brand-yellow flex items-center justify-center font-bold text-brand-dark border-2 border-brand-dark">B</div>
+              <div>
+                <h4 class="font-bold font-display text-sm">@bukan_anak_senja</h4>
+                <p class="text-xs text-brand-dark/50">Verified Santan Lover</p>
+              </div>
+            </div>
+            <p class="font-handwritten text-lg font-bold text-brand-dark/95">
+              "Kopi senja emang estetik, tapi Nasi Padang kustomnya Padang Vibes adalah ketenangan jiwa hakiki. Kuah trionya ga pelit, rendangnya hitam legit asli ga bohong!"
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-white border-t-4 border-brand-dark py-12 px-4 sm:px-8">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
+        
+        <div class="space-y-4 md:col-span-2">
+          <div class="flex items-center space-x-2">
+            <span class="text-3xl">🌶️</span>
+            <span class="font-display font-black text-2xl tracking-tight uppercase text-white">
+              Padang <span class="text-brand-yellow">Vibes</span>
+            </span>
+          </div>
+          <p class="text-neutral-400 max-w-sm text-sm">
+            Tempat nongkrong & makan nasi padang kustom terasik buat Gen Z. Proudly serving slow-cooked comfort food dengan cita rasa Minang otentik.
+          </p>
+          <div class="text-brand-yellow font-handwritten text-xl">
+            Rendang > Salad Bowl. Selalu.
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="font-display font-extrabold text-brand-yellow text-lg uppercase">Fitur Seru</h4>
+          <ul class="space-y-2 text-neutral-400 text-sm">
+            <li><a href="#custom-box-section" class="hover:text-white transition-colors">Custom Box Builder</a></li>
+            <li><a href="#moods-section" class="hover:text-white transition-colors">Mood-Based Food</a></li>
+            <li><a href="#quiz-section" class="hover:text-white transition-colors">Mini Quiz Seberapa Padang Lu</a></li>
+            <li><a href="#combos-section" class="hover:text-white transition-colors">Preset Paket Hemat</a></li>
+          </ul>
+        </div>
+
+        <div class="space-y-4">
+          <h4 class="font-display font-extrabold text-brand-yellow text-lg uppercase">Hubungi Kami</h4>
+          <p class="text-neutral-400 text-sm">RM Padang Vibes, Jl. Santan Raya No. 99, Jakarta Selatan</p>
+          
+          <div class="flex space-x-4 text-xl">
+            <a href="#" class="text-neutral-400 hover:text-brand-yellow transition-colors" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="text-neutral-400 hover:text-brand-yellow transition-colors" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="#" class="text-neutral-400 hover:text-brand-yellow transition-colors" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="max-w-7xl mx-auto border-t border-neutral-800 mt-12 pt-6 text-center text-xs text-neutral-500">
+        <p>&copy; 2026 Padang Vibes. Hak Cipta Dilindungi Santan.</p>
+        <p class="mt-1">Dibuat dengan cinta, cabai matang, dan dedikasi tinggi oleh generasi penerus bangsa.</p>
+      </div>
+    </footer>
+
+    <!-- Shopping Cart Slide Drawer -->
+    <div id="cart-drawer-overlay" class="fixed inset-0 bg-brand-dark/50 z-50 hidden transition-opacity duration-300">
+      <div id="cart-drawer" class="fixed right-0 top-0 bottom-0 max-w-md w-full bg-brand-cream border-l-4 border-brand-dark shadow-2xl flex flex-col transform translate-x-full transition-transform duration-300 z-50">
+        
+        <!-- Header -->
+        <div class="p-6 border-b-4 border-brand-dark bg-brand-yellow flex items-center justify-between">
+          <div class="flex items-center space-x-2">
+            <span class="text-2xl">🍱</span>
+            <h3 class="font-display font-black text-xl uppercase">Box Pilihan Lo</h3>
+          </div>
+          <button id="cart-close-btn" class="hand-drawn-button bg-white w-8 h-8 flex items-center justify-center hover:bg-neutral-100">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <!-- Cart Items Container -->
+        <div id="cart-items-list" class="flex-1 overflow-y-auto p-6 space-y-4">
+          <!-- JS dynamic injection here -->
+        </div>
+
+        <!-- Footer / Summary -->
+        <div class="p-6 border-t-4 border-brand-dark bg-white space-y-4">
+          <div class="flex justify-between items-center font-display font-black text-lg">
+            <span>Total Bayar:</span>
+            <span id="cart-total-price" class="text-brand-red">Rp 0</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <button id="cart-clear-btn" class="hand-drawn-button bg-neutral-200 text-brand-dark py-3 font-display font-bold hover:bg-neutral-300">
+              Kosongkan Box
+            </button>
+            <button id="checkout-open-btn" class="hand-drawn-button bg-brand-red text-white py-3 font-display font-extrabold hover:bg-brand-red/90 flex items-center justify-center space-x-2">
+              <span>Checkout</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Checkout Modal with simulated tracker -->
+    <div id="checkout-modal-overlay" class="fixed inset-0 bg-brand-dark/50 z-50 hidden flex items-center justify-center p-4">
+      <div id="checkout-modal" class="hand-drawn-card bg-brand-cream max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 space-y-6 relative border-brand-dark">
+        
+        <button id="checkout-close-btn" class="absolute right-4 top-4 hand-drawn-button bg-white w-8 h-8 flex items-center justify-center hover:bg-neutral-100">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <h3 class="font-display font-black text-2xl uppercase text-center border-b-2 border-brand-dark/10 pb-4">
+          🚀 Selesaikan Pesanan Lo
+        </h3>
+
+        <!-- Checkout Form -->
+        <form id="checkout-form" class="space-y-4">
+          
+          <div>
+            <label for="checkout-name" class="block font-display font-bold text-sm uppercase mb-1">Nama Pemuja Santan</label>
+            <input type="text" id="checkout-name" required placeholder="Contoh: Rafi Ganteng" class="w-full border-2 border-brand-dark p-3 rounded-lg bg-white outline-none focus:ring-2 focus:ring-brand-yellow font-medium" />
+          </div>
+
+          <div>
+            <label for="checkout-address" class="block font-display font-bold text-sm uppercase mb-1">Alamat Pengiriman (Kos / Kantor / Rumah)</label>
+            <textarea id="checkout-address" required rows="2" placeholder="Tulis patokan yang jelas biar abang ojol ga kesasar..." class="w-full border-2 border-brand-dark p-3 rounded-lg bg-white outline-none focus:ring-2 focus:ring-brand-yellow font-medium"></textarea>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label for="checkout-delivery" class="block font-display font-bold text-sm uppercase mb-1">Kurir Kecepatan</label>
+              <select id="checkout-delivery" class="w-full border-2 border-brand-dark p-3 rounded-lg bg-white outline-none focus:ring-2 focus:ring-brand-yellow font-bold">
+                <option value="ojol-kilat">🚀 Ojol Melesat Kilat (Rp 10.000)</option>
+                <option value="ojol-sabar">🚴 Ojol Santuy Sabar (Rp 5.000)</option>
+                <option value="teleport-santan">🌌 Teleportasi Santan (Rp 25.000)</option>
+              </select>
+            </div>
+            <div>
+              <label for="checkout-payment" class="block font-display font-bold text-sm uppercase mb-1">Metode Pembayaran</label>
+              <select id="checkout-payment" class="w-full border-2 border-brand-dark p-3 rounded-lg bg-white outline-none focus:ring-2 focus:ring-brand-yellow font-bold">
+                <option value="cod">💵 COD (Bayar Pas Kenyang)</option>
+                <option value="gopay">📱 Gopay / ShopeePay / OVO</option>
+                <option value="qris">📸 QRIS Senyum Lebar</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="bg-white border-2 border-brand-dark p-4 rounded-xl space-y-2 mt-4">
+            <h4 class="font-display font-extrabold text-sm uppercase text-brand-dark/50">Detail Biaya</h4>
+            <div class="flex justify-between text-sm font-semibold">
+              <span>Subtotal Makanan:</span>
+              <span id="checkout-subtotal">Rp 0</span>
+            </div>
+            <div class="flex justify-between text-sm font-semibold">
+              <span>Ongkir Kurir:</span>
+              <span id="checkout-shipping">Rp 10.000</span>
+            </div>
+            <div class="flex justify-between font-display font-black text-base border-t border-brand-dark/10 pt-2 text-brand-red">
+              <span>Grand Total:</span>
+              <span id="checkout-grand-total">Rp 10.000</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2 pt-2">
+            <button type="submit" class="w-full hand-drawn-button bg-brand-green text-white py-4 font-display font-black text-lg uppercase hover:bg-brand-green/95 flex items-center justify-center gap-2">
+              <span>PESAN SEKARANG & PANTAU DRIVER!</span> <i class="fa-solid fa-motorcycle animate-pulse"></i>
+            </button>
+            <button id="checkout-wa-btn" type="button" class="w-full hand-drawn-button bg-[#25D366] text-white py-3 font-display font-bold text-base uppercase hover:opacity-90 flex items-center justify-center space-x-2">
+              <i class="fa-brands fa-whatsapp text-xl"></i>
+              <span>Pesan Lewat WhatsApp Resmi</span>
+            </button>
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+
+    <!-- Courier Live Tracker Modal -->
+    <div id="tracker-modal-overlay" class="fixed inset-0 bg-brand-dark/80 z-[60] hidden flex items-center justify-center p-4">
+      <div id="tracker-modal" class="hand-drawn-card bg-brand-cream max-w-md w-full p-6 space-y-6 text-center border-brand-dark relative">
+        
+        <h3 class="font-display font-black text-2xl uppercase flex items-center justify-center gap-2">
+          <i class="fa-solid fa-motorcycle text-brand-red"></i> <span>Live Delivery Tracker</span>
+        </h3>
+
+        <!-- Status Animation Area -->
+        <div class="h-40 border-4 border-brand-dark rounded-xl bg-white flex flex-col items-center justify-center p-4 relative overflow-hidden pattern-dots">
+          <!-- Animated Courier icon/text -->
+          <div id="tracker-animation-icon" class="mb-2">
+            <span class="inline-flex items-center justify-center w-20 h-20 rounded-full border-4 border-brand-dark bg-white shadow-[4px_4px_0px_0px_rgba(26,18,11,1)]">
+              <i class="fa-solid fa-kitchen-set text-brand-green text-3xl animate-bounce"></i>
+            </span>
+          </div>
+          <p id="tracker-status-text" class="font-handwritten text-2xl font-bold text-brand-red">Pesanan Diterima...</p>
+        </div>
+
+        <!-- Custom Progress Bar -->
+        <div class="space-y-2">
+          <div class="w-full bg-neutral-200 border-2 border-brand-dark h-6 rounded-full overflow-hidden relative">
+            <div id="tracker-progress" class="bg-brand-yellow border-r-2 border-brand-dark h-full transition-all duration-500 w-0"></div>
+          </div>
+          <div class="flex justify-between text-xs font-bold uppercase text-brand-dark/50">
+            <span>Dapur</span>
+            <span>Dibungkus</span>
+            <span>Perjalanan</span>
+            <span>Nyampe!</span>
+          </div>
+        </div>
+
+        <!-- Log entries -->
+        <div class="bg-white border-2 border-brand-dark p-4 rounded-xl text-left h-36 overflow-y-auto space-y-2 font-medium text-sm">
+          <p class="font-bold border-b border-brand-dark/10 pb-1 text-xs text-brand-dark/50 uppercase">Update Perjalanan:</p>
+          <div id="tracker-logs" class="space-y-1">
+            <!-- Dynamic log entries injected here -->
+          </div>
+        </div>
+
+        <button id="tracker-done-btn" class="w-full hand-drawn-button bg-brand-red text-white py-3 font-display font-black text-base uppercase hover:bg-brand-red/90 hidden flex items-center justify-center gap-2">
+          <span>Makan Sekarang!</span> <i class="fa-solid fa-face-smile-wink"></i>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- Main Module Script -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
