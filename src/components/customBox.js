@@ -53,20 +53,20 @@ function render(container) {
         <!-- Tab Buttons -->
         <div class="flex overflow-x-auto pb-2 border-b-2 border-brand-dark/10 gap-2">
           ${STEPS.map((step, i) => {
-            const labels = [
-              '<i class="fa-solid fa-bowl-rice mr-1.5 text-brand-green"></i> 1. Nasi',
-              '<i class="fa-solid fa-meat-slice mr-1.5 text-brand-brown"></i> 2. Lauk',
-              '<i class="fa-solid fa-egg mr-1.5 text-brand-yellow"></i> 3. Pendamping',
-              '<i class="fa-solid fa-utensils mr-1.5 text-brand-green"></i> 4. Sayur',
-              '<i class="fa-solid fa-pepper-hot mr-1.5 text-brand-red"></i> 5. Sambal'
-            ];
-            const active = activeTab === step;
-            return `<button data-tab="${step}"
+    const labels = [
+      '<i class="fa-solid fa-bowl-rice mr-1.5 text-brand-green"></i> 1. Nasi',
+      '<i class="fa-solid fa-meat-slice mr-1.5 text-brand-brown"></i> 2. Lauk',
+      '<i class="fa-solid fa-egg mr-1.5 text-brand-yellow"></i> 3. Pendamping',
+      '<i class="fa-solid fa-utensils mr-1.5 text-brand-green"></i> 4. Sayur',
+      '<i class="fa-solid fa-pepper-hot mr-1.5 text-brand-red"></i> 5. Sambal'
+    ];
+    const active = activeTab === step;
+    return `<button data-tab="${step}"
               class="tab-btn shrink-0 font-display font-bold px-4 py-2 border-2 border-brand-dark rounded-xl transition-all duration-150
                 ${active ? 'bg-brand-dark text-brand-cream -translate-y-0.5 shadow-neo' : 'bg-white text-brand-dark hover:bg-neutral-50'}">
               ${labels[i]}
             </button>`;
-          }).join('')}
+  }).join('')}
         </div>
 
         <!-- Progress Bar -->
@@ -88,13 +88,13 @@ function render(container) {
             <i class="fa-solid fa-chevron-left mr-2"></i>Kembali
           </button>
           ${activeTab !== 'sambal'
-            ? `<button id="box-next-btn" class="hand-drawn-button bg-brand-yellow text-brand-dark font-display font-black py-2.5 px-6">
+      ? `<button id="box-next-btn" class="hand-drawn-button bg-brand-yellow text-brand-dark font-display font-black py-2.5 px-6">
                 Lanjut <i class="fa-solid fa-chevron-right ml-2"></i>
               </button>`
-            : `<button id="box-add-footer-btn" class="hand-drawn-button bg-brand-red text-white font-display font-black py-2.5 px-6">
+      : `<button id="box-add-footer-btn" class="hand-drawn-button bg-brand-red text-white font-display font-black py-2.5 px-6">
                 Masukkan ke Box! 🍱
               </button>`
-          }
+    }
         </div>
       </div>
 
@@ -120,21 +120,21 @@ function render(container) {
         <!-- Item List -->
         <div class="space-y-1.5 text-sm font-semibold max-h-36 overflow-y-auto">
           <div class="text-[10px] uppercase text-brand-dark/40 border-b border-brand-dark/5 pb-1">Detail Isi:</div>
-          ${currentBox.rice       ? `<div class="flex justify-between items-center py-1 border-b border-brand-dark/5">
+          ${currentBox.rice ? `<div class="flex justify-between items-center py-1 border-b border-brand-dark/5">
               <span class="flex items-center gap-2">
                 ${getFoodIconHtml(currentBox.rice.id, 'w-6 h-6 text-[10px]')}
                 <span>${currentBox.rice.name}</span>
               </span>
               <span class="text-brand-dark/50">Rp ${currentBox.rice.price.toLocaleString()}</span>
             </div>` : ''}
-          ${currentBox.main       ? `<div class="flex justify-between items-center py-1 border-b border-brand-dark/5">
+          ${currentBox.main ? `<div class="flex justify-between items-center py-1 border-b border-brand-dark/5">
               <span class="flex items-center gap-2">
                 ${getFoodIconHtml(currentBox.main.id, 'w-6 h-6 text-[10px]')}
                 <span>${currentBox.main.name}</span>
               </span>
               <span class="text-brand-dark/50">Rp ${currentBox.main.price.toLocaleString()}</span>
             </div>` : ''}
-          ${currentBox.side       ? `<div class="flex justify-between items-center py-1 border-b border-brand-dark/5">
+          ${currentBox.side ? `<div class="flex justify-between items-center py-1 border-b border-brand-dark/5">
               <span class="flex items-center gap-2">
                 ${getFoodIconHtml(currentBox.side.id, 'w-6 h-6 text-[10px]')}
                 <span>${currentBox.side.name}</span>
@@ -148,7 +148,7 @@ function render(container) {
               </span>
               <span class="text-brand-dark/50">Rp ${v.price.toLocaleString()}</span>
             </div>`).join('')}
-          ${currentBox.sambal     ? `<div class="flex justify-between items-center py-1">
+          ${currentBox.sambal ? `<div class="flex justify-between items-center py-1">
               <span class="flex items-center gap-2">
                 ${getFoodIconHtml(currentBox.sambal.id, 'w-6 h-6 text-[10px]')}
                 <span>${currentBox.sambal.name} (Lvl ${currentBox.spiceLevel})</span>
@@ -185,11 +185,11 @@ function renderItemCards() {
 
   return items.map(item => {
     const isSelected =
-      activeTab === 'rice'   ? currentBox.rice?.id   === item.id :
-      activeTab === 'main'   ? currentBox.main?.id   === item.id :
-      activeTab === 'side'   ? currentBox.side?.id   === item.id :
-      activeTab === 'veggie' ? currentBox.veggies.some(v => v.id === item.id) :
-      activeTab === 'sambal' ? currentBox.sambal?.id === item.id : false;
+      activeTab === 'rice' ? currentBox.rice?.id === item.id :
+        activeTab === 'main' ? currentBox.main?.id === item.id :
+          activeTab === 'side' ? currentBox.side?.id === item.id :
+            activeTab === 'veggie' ? currentBox.veggies.some(v => v.id === item.id) :
+              activeTab === 'sambal' ? currentBox.sambal?.id === item.id : false;
 
     return `
       <div data-item-id="${item.id}"
@@ -205,7 +205,7 @@ function renderItemCards() {
         </div>
         <div class="flex flex-wrap gap-1 mt-2">
           ${item.spicy > 0 ? `<span class="bg-brand-red/10 text-brand-red text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1"><i class="fa-solid fa-pepper-hot"></i> Pedas Lvl ${item.spicy}</span>` : ''}
-          ${(item.facts || []).slice(0,1).map(f => `<span class="bg-brand-green/10 text-brand-green text-[10px] font-bold px-2 py-0.5 rounded-full">✓ ${f}</span>`).join('')}
+          ${(item.facts || []).slice(0, 1).map(f => `<span class="bg-brand-green/10 text-brand-green text-[10px] font-bold px-2 py-0.5 rounded-full">✓ ${f}</span>`).join('')}
         </div>
       </div>`;
   }).join('');
@@ -241,15 +241,15 @@ function renderSpiceSelector() {
 
 function buildVisualStack() {
   const layers = [];
-  if (currentBox.rice)             layers.push({ itemId: currentBox.rice.id, label: currentBox.rice.name, color: 'bg-white', w: 'w-48' });
+  if (currentBox.rice) layers.push({ itemId: currentBox.rice.id, label: currentBox.rice.name, color: 'bg-white', w: 'w-48' });
   currentBox.veggies.forEach(v => layers.push({ itemId: v.id, label: v.name, color: 'bg-brand-green/20', w: 'w-44' }));
-  if (currentBox.side)             layers.push({ itemId: currentBox.side.id, label: currentBox.side.name, color: 'bg-brand-yellow/30', w: 'w-40' });
-  if (currentBox.main)             layers.push({ itemId: currentBox.main.id, label: currentBox.main.name, color: 'bg-brand-red/10', w: 'w-36' });
-  if (currentBox.sambal)           layers.push({ itemId: currentBox.sambal.id, label: `Sambal Lvl ${currentBox.spiceLevel}`, color: currentBox.sambal.id === 'sambal-ijo' ? 'bg-brand-green/40' : 'bg-brand-red/30', w: 'w-28' });
+  if (currentBox.side) layers.push({ itemId: currentBox.side.id, label: currentBox.side.name, color: 'bg-brand-yellow/30', w: 'w-40' });
+  if (currentBox.main) layers.push({ itemId: currentBox.main.id, label: currentBox.main.name, color: 'bg-brand-red/10', w: 'w-36' });
+  if (currentBox.sambal) layers.push({ itemId: currentBox.sambal.id, label: `Sambal Lvl ${currentBox.spiceLevel}`, color: currentBox.sambal.id === 'sambal-ijo' ? 'bg-brand-green/40' : 'bg-brand-red/30', w: 'w-28' });
 
   return layers.map((l, i) => `
     <div class="${l.w} h-8 ${l.color} border-2 border-brand-dark rounded-full flex items-center justify-center gap-1.5 text-[11px] font-bold shadow-sm relative group"
-      style="z-index:${(i+1)*5}">
+      style="z-index:${(i + 1) * 5}">
       ${getFoodIconHtml(l.itemId, 'w-5 h-5 text-[9px] border')}
       <span class="truncate max-w-[90px]">${l.label}</span>
     </div>`).join('');
@@ -269,10 +269,18 @@ function calculateTotal() {
 
 function handleAddToCart(container) {
   if (!currentBox.rice) {
-    alert('Pilih nasi dulu bro! Masa makan lauknya doang 😂'); activeTab = 'rice'; render(container); return;
+    import { showToast } from './toast.js';
+    showToast('Pilih nasi dulu bro! Masa makan lauknya doang 😂', 'error');
+    activeTab = 'rice';
+    render(container);
+    return;
   }
   if (!currentBox.main) {
-    alert('Pilih lauk utama dulu ya (Rendang, Ayam Gulai, dll)!'); activeTab = 'main'; render(container); return;
+    import { showToast } from './toast.js';
+    showToast('Pilih lauk utama dulu ya (Rendang, Ayam Gulai, dll)!', 'error');
+    activeTab = 'main';
+    render(container);
+    return;
   }
 
   const items = [currentBox.rice, currentBox.main, currentBox.side, ...currentBox.veggies, currentBox.sambal].filter(Boolean);
@@ -312,9 +320,9 @@ function attachEvents(container) {
     card.addEventListener('click', e => {
       const item = LAUK_ITEMS.find(i => i.id === e.currentTarget.dataset.itemId);
       if (!item) return;
-      if      (activeTab === 'rice')   currentBox.rice   = currentBox.rice?.id   === item.id ? null : item;
-      else if (activeTab === 'main')   currentBox.main   = currentBox.main?.id   === item.id ? null : item;
-      else if (activeTab === 'side')   currentBox.side   = currentBox.side?.id   === item.id ? null : item;
+      if (activeTab === 'rice') currentBox.rice = currentBox.rice?.id === item.id ? null : item;
+      else if (activeTab === 'main') currentBox.main = currentBox.main?.id === item.id ? null : item;
+      else if (activeTab === 'side') currentBox.side = currentBox.side?.id === item.id ? null : item;
       else if (activeTab === 'sambal') currentBox.sambal = currentBox.sambal?.id === item.id ? null : item;
       else if (activeTab === 'veggie') {
         const idx = currentBox.veggies.findIndex(v => v.id === item.id);
